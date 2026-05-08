@@ -23,6 +23,15 @@ export default defineConfig({
   root: 'src',
   publicDir: '../public',
   base: env.BASE_URL || '/',
+  resolve: {
+    alias: [
+      // Halves the rpg-dice-roller chunk (~280KB decoded, ~70KB gzip) by
+      // pointing mathjs at its number-only entry, which exposes the same
+      // evaluate() API rpg-dice-roller relies on. Done at the build layer
+      // so we don't have to fork the upstream package.
+      { find: /^mathjs$/, replacement: 'mathjs/number' },
+    ],
+  },
   build: {
     rollupOptions: {
       input: allHtmlEntries,
